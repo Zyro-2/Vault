@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vault</title>
+
+<style>
+:root{
+--bg:#05060c;
+--card:#0a0d18;
+--green:#00ff88;
+--text:#ffffff;
+--muted:#8892b0;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Inter,Arial,sans-serif;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+}
+
+.grid-bg{
+background-image:
+linear-gradient(rgba(0,255,136,.08) 1px, transparent 1px),
+linear-gradient(90deg, rgba(0,255,136,.08) 1px, transparent 1px);
+background-size:50px 50px;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:25px 7%;
+border-bottom:1px solid rgba(0,255,136,.15);
+}
+
+.logo{
+color:var(--green);
+font-size:2rem;
+font-weight:800;
+letter-spacing:2px;
+}
+
+.links{
+display:flex;
+gap:40px;
+}
+
+.links a{
+color:#8a94a8;
+text-decoration:none;
+}
+
+.btn{
+background:var(--green);
+color:#000;
+padding:15px 32px;
+border-radius:8px;
+text-decoration:none;
+font-weight:700;
+display:inline-block;
+}
+
+.hero{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+align-items:center;
+padding:100px 7%;
+min-height:85vh;
+}
+
+.hero h1{
+font-size:5rem;
+line-height:1.05;
+margin:20px 0;
+}
+
+.hero p{
+color:var(--muted);
+font-size:1.15rem;
+line-height:1.8;
+margin-bottom:35px;
+}
+
+.tag{
+display:inline-block;
+border:1px solid rgba(0,255,136,.3);
+padding:10px 18px;
+color:var(--green);
+border-radius:8px;
+font-family:monospace;
+}
+
+.dashboard{
+background:#070b16;
+border:1px solid rgba(0,255,136,.3);
+border-radius:18px;
+padding:35px;
+}
+
+.dashboard h3{
+color:var(--green);
+margin-bottom:25px;
+}
+
+.row{
+display:flex;
+justify-content:space-between;
+padding:18px 0;
+border-bottom:1px solid rgba(255,255,255,.05);
+}
+
+.badge{
+color:var(--green);
+border:1px solid rgba(0,255,136,.3);
+padding:4px 10px;
+border-radius:6px;
+}
+
+section{
+padding:100px 7%;
+}
+
+.section-title{
+font-size:3rem;
+margin-bottom:50px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.card{
+background:var(--card);
+border:1px solid rgba(0,255,136,.1);
+padding:35px;
+border-radius:16px;
+}
+
+.card h3{
+margin:20px 0;
+}
+
+.card p{
+color:var(--muted);
+line-height:1.7;
+}
+
+.pricing{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:80px;
+align-items:center;
+}
+
+.price-card{
+background:var(--card);
+border:1px solid rgba(0,255,136,.3);
+border-radius:18px;
+padding:40px;
+}
+
+.price{
+font-size:4rem;
+font-weight:800;
+color:var(--green);
+margin:20px 0;
+}
+
+.price-card ul{
+list-style:none;
+margin:30px 0;
+}
+
+.price-card li{
+margin:15px 0;
+}
+
+@media(max-width:900px){
+
+.hero,
+.pricing{
+grid-template-columns:1fr;
+}
+
+.hero h1{
+font-size:3rem;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="grid-bg">
+
+<nav>
+<div class="logo">VAULT</div>
+<div class="links">
+<a href="#">Features</a>
+<a href="#">Pricing</a>
+<a href="#">Sign In</a>
+</div>
+</nav>
+
+<section class="hero">
+
+<div>
+<div class="tag">SECURE MEMBER PLATFORM</div>
+
+<h1>Access What Others Can't</h1>
+
+<p>
+Join Vault and access exclusive announcements,
+resources, updates, and member-only content from
+your personal dashboard.
+</p>
+
+<a class="btn" href="#">Get Access Now</a>
+</div>
+
+<div class="dashboard">
+
+<h3>VAULT DASHBOARD</h3>
+
+<div class="row">
+<span>Latest Announcement</span>
+<span class="badge">NEW</span>
+</div>
+
+<div class="row">
+<span>Resources Available</span>
+<span class="badge">ACTIVE</span>
+</div>
+
+<div class="row">
+<span>Member Status</span>
+<span class="badge">ACTIVE</span>
+</div>
+
+<div class="row">
+<span>System Status</span>
+<span class="badge">ONLINE</span>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="section-title">What You Get</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Live Updates</h3>
+<p>Receive announcements and new content as soon as they're published.</p>
+</div>
+
+<div class="card">
+<h3>Admin Managed</h3>
+<p>Staff can publish alerts, posts and member updates instantly.</p>
+</div>
+
+<div class="card">
+<h3>Instant Access</h3>
+<p>Your dashboard becomes available immediately after signup.</p>
+</div>
+
+<div class="card">
+<h3>Secure Portal</h3>
+<p>Access your account from a dedicated member area.</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="pricing">
+
+<div class="price-card">
+
+<h3>Vault Access</h3>
+
+<div class="price">$4<span style="font-size:24px">/month</span></div>
+
+<ul>
+<li>✓ Member Dashboard</li>
+<li>✓ Staff Announcements</li>
+<li>✓ Exclusive Resources</li>
+<li>✓ Instant Access</li>
+<li>✓ Secure Account</li>
+</ul>
+
+<a href="#" class="btn">Get Access</a>
+
+</div>
+
+<div>
+<h2 style="font-size:4rem;">Everything managed. Nothing to configure.</h2>
+
+<p style="margin-top:30px;color:#8892b0;line-height:1.8;">
+Log in and access updates, resources and announcements
+from one clean dashboard.
+</p>
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+</body>
+</html>
