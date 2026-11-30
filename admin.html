@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vault Admin Panel</title>
+
+<style>
+:root{
+--green:#00ff88;
+--bg:#05060c;
+--card:#0b0f19;
+--text:#fff;
+--muted:#8892b0;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Inter,Arial,sans-serif;
+}
+
+body{
+background:var(--bg);
+color:white;
+
+background-image:
+linear-gradient(rgba(0,255,136,.05) 1px, transparent 1px),
+linear-gradient(90deg, rgba(0,255,136,.05) 1px, transparent 1px);
+
+background-size:50px 50px;
+}
+
+.sidebar{
+position:fixed;
+width:250px;
+height:100vh;
+background:#070b14;
+border-right:1px solid rgba(0,255,136,.15);
+padding:30px;
+}
+
+.logo{
+font-size:32px;
+font-weight:800;
+color:var(--green);
+margin-bottom:40px;
+}
+
+.nav a{
+display:block;
+color:#a5afc8;
+text-decoration:none;
+margin-bottom:18px;
+}
+
+.main{
+margin-left:250px;
+padding:40px;
+}
+
+.card{
+background:var(--card);
+border:1px solid rgba(0,255,136,.15);
+padding:25px;
+border-radius:16px;
+margin-bottom:25px;
+}
+
+h1{
+margin-bottom:25px;
+}
+
+input,
+textarea{
+width:100%;
+background:#05060c;
+border:1px solid rgba(255,255,255,.1);
+color:white;
+padding:15px;
+border-radius:8px;
+margin-top:10px;
+margin-bottom:20px;
+}
+
+textarea{
+height:150px;
+resize:none;
+}
+
+button{
+background:var(--green);
+color:black;
+border:none;
+padding:14px 25px;
+font-weight:700;
+border-radius:8px;
+cursor:pointer;
+}
+
+.announcement{
+background:#070b16;
+border-left:3px solid var(--green);
+padding:15px;
+margin-top:15px;
+border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="logo">VAULT</div>
+
+<div class="nav">
+<a href="dashboard.html">Dashboard</a>
+<a href="admin.html">Admin Panel</a>
+<a href="index.html">Logout</a>
+</div>
+
+</div>
+
+<div class="main">
+
+<h1>Admin Control Panel</h1>
+
+<div class="card">
+<h3>Create Announcement</h3>
+
+<input id="title" placeholder="Announcement Title">
+
+<textarea id="content"
+placeholder="Write your announcement here..."></textarea>
+
+<button onclick="postAnnouncement()">
+Publish
+</button>
+
+</div>
+
+<div class="card">
+
+<h3>Announcements</h3>
+
+<div id="announcements"></div>
+
+</div>
+
+</div>
+
+<script>
+
+function postAnnouncement(){
+
+let title =
+document.getElementById('title').value;
+
+let content =
+document.getElementById('content').value;
+
+if(!title || !content){
+alert("Fill out all fields.");
+return;
+}
+
+let box =
+document.createElement('div');
+
+box.className = "announcement";
+
+box.innerHTML =
+"<h4>"+title+"</h4><br><p>"+content+"</p>";
+
+document
+.getElementById('announcements')
+.prepend(box);
+
+document.getElementById('title').value="";
+document.getElementById('content').value="";
+}
+
+</script>
+
+</body>
+</html>
