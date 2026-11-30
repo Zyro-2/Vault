@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vault Login</title>
+
+<style>
+:root{
+--bg:#05060c;
+--card:#0a0d18;
+--green:#00ff88;
+--text:#ffffff;
+--muted:#8892b0;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Inter,Arial,sans-serif;
+}
+
+body{
+background:#05060c;
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+height:100vh;
+
+background-image:
+linear-gradient(rgba(0,255,136,.05) 1px, transparent 1px),
+linear-gradient(90deg, rgba(0,255,136,.05) 1px, transparent 1px);
+
+background-size:50px 50px;
+}
+
+.card{
+width:450px;
+background:#080b15;
+border:1px solid rgba(0,255,136,.2);
+border-radius:16px;
+padding:40px;
+}
+
+.logo{
+color:var(--green);
+font-size:32px;
+font-weight:800;
+margin-bottom:10px;
+}
+
+.subtitle{
+color:var(--muted);
+margin-bottom:35px;
+}
+
+input{
+width:100%;
+background:#05060c;
+border:1px solid rgba(255,255,255,.1);
+padding:15px;
+margin-bottom:15px;
+border-radius:8px;
+color:white;
+}
+
+input:focus{
+outline:none;
+border-color:var(--green);
+}
+
+.btn{
+width:100%;
+background:var(--green);
+color:black;
+border:none;
+padding:16px;
+font-size:16px;
+font-weight:700;
+border-radius:8px;
+cursor:pointer;
+}
+
+.btn:hover{
+opacity:.9;
+}
+
+.footer{
+margin-top:20px;
+text-align:center;
+color:var(--muted);
+}
+
+.footer a{
+color:var(--green);
+text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="logo">VAULT</div>
+
+<div class="subtitle">
+Secure member access portal
+</div>
+
+<form>
+<input type="email" placeholder="Email">
+
+<input type="password" placeholder="Password">
+
+<button class="btn" type="button" onclick="window.location.href='dashboard.html'">
+Sign In
+</button>
+</form>
+
+<div class="footer">
+Need access? <a href="index.html">Get Started</a>
+</div>
+
+</div>
+
+</body>
+</html>
