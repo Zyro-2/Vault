@@ -6,106 +6,121 @@
 <title>Vault Admin Panel</title>
 
 <style>
+
 :root{
---green:#00ff88;
---bg:#05060c;
---card:#0b0f19;
---text:#fff;
---muted:#8892b0;
+  --green:#00ff88;
+  --bg:#05060c;
+  --card:#0b0f19;
+  --text:#fff;
+  --muted:#8892b0;
 }
 
 *{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Inter,Arial,sans-serif;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Inter,Arial,sans-serif;
 }
 
 body{
-background:var(--bg);
-color:white;
+  background:var(--bg);
+  color:white;
 
-background-image:
-linear-gradient(rgba(0,255,136,.05) 1px, transparent 1px),
-linear-gradient(90deg, rgba(0,255,136,.05) 1px, transparent 1px);
+  background-image:
+  linear-gradient(rgba(0,255,136,.05) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(0,255,136,.05) 1px, transparent 1px);
 
-background-size:50px 50px;
+  background-size:50px 50px;
 }
 
 .sidebar{
-position:fixed;
-width:250px;
-height:100vh;
-background:#070b14;
-border-right:1px solid rgba(0,255,136,.15);
-padding:30px;
+  position:fixed;
+  width:250px;
+  height:100vh;
+  background:#070b14;
+  border-right:1px solid rgba(0,255,136,.15);
+  padding:30px;
 }
 
 .logo{
-font-size:32px;
-font-weight:800;
-color:var(--green);
-margin-bottom:40px;
+  font-size:32px;
+  font-weight:800;
+  color:var(--green);
+  margin-bottom:40px;
 }
 
 .nav a{
-display:block;
-color:#a5afc8;
-text-decoration:none;
-margin-bottom:18px;
+  display:block;
+  color:#a5afc8;
+  text-decoration:none;
+  margin-bottom:18px;
+}
+
+.nav a:hover{
+  color:var(--green);
 }
 
 .main{
-margin-left:250px;
-padding:40px;
+  margin-left:250px;
+  padding:40px;
 }
 
 .card{
-background:var(--card);
-border:1px solid rgba(0,255,136,.15);
-padding:25px;
-border-radius:16px;
-margin-bottom:25px;
+  background:var(--card);
+  border:1px solid rgba(0,255,136,.15);
+  padding:25px;
+  border-radius:16px;
+  margin-bottom:25px;
 }
 
 h1{
-margin-bottom:25px;
+  margin-bottom:25px;
 }
 
 input,
 textarea{
-width:100%;
-background:#05060c;
-border:1px solid rgba(255,255,255,.1);
-color:white;
-padding:15px;
-border-radius:8px;
-margin-top:10px;
-margin-bottom:20px;
+  width:100%;
+  background:#05060c;
+  border:1px solid rgba(255,255,255,.1);
+  color:white;
+  padding:15px;
+  border-radius:8px;
+  margin-top:10px;
+  margin-bottom:20px;
 }
 
 textarea{
-height:150px;
-resize:none;
+  height:150px;
+  resize:none;
 }
 
 button{
-background:var(--green);
-color:black;
-border:none;
-padding:14px 25px;
-font-weight:700;
-border-radius:8px;
-cursor:pointer;
+  background:var(--green);
+  color:black;
+  border:none;
+  padding:14px 25px;
+  font-weight:700;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+button:hover{
+  opacity:0.9;
 }
 
 .announcement{
-background:#070b16;
-border-left:3px solid var(--green);
-padding:15px;
-margin-top:15px;
-border-radius:8px;
+  background:#070b16;
+  border-left:3px solid var(--green);
+  padding:15px;
+  margin-top:15px;
+  border-radius:8px;
 }
+
+.status{
+  margin-top:15px;
+  color:var(--green);
+}
+
 </style>
 </head>
 
@@ -113,87 +128,103 @@ border-radius:8px;
 
 <div class="sidebar">
 
-<div class="logo">VAULT</div>
+  <div class="logo">VAULT</div>
 
-<div class="nav">
-<a href="dashboard.html">Dashboard</a>
-<a href="admin.html">Admin Panel</a>
-<a href="index.html">Logout</a>
-</div>
+  <div class="nav">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="admin.html">Admin Panel</a>
+    <a href="index.html">Logout</a>
+  </div>
 
 </div>
 
 <div class="main">
 
-<h1>Admin Control Panel</h1>
+  <h1>Admin Control Panel</h1>
 
-<div class="card">
-<h3>Create Announcement</h3>
+  <div class="card">
 
-<input id="title" placeholder="Announcement Title">
+    <h3>Create Announcement</h3>
 
-<textarea id="content"
-placeholder="Write your announcement here..."></textarea>
+    <input
+      id="title"
+      placeholder="Announcement Title">
 
-<button onclick="postAnnouncement()">
-Publish
-</button>
+    <textarea
+      id="content"
+      placeholder="Write your announcement here..."></textarea>
 
-</div>
+    <button onclick="postAnnouncement()">
+      Publish
+    </button>
 
-<div class="card">
+    <div id="status" class="status"></div>
 
-<h3>Announcements</h3>
-
-<div id="announcements"></div>
-
-</div>
+  </div>
 
 </div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 
-const supabaseUrl = "https://iizarvrqmuqabdlytsjj.supabase.co";
-const supabaseKey = "sb_publishable_O57WwJlcJ5c1Ddzr_iMfQg_3aa5V8yu";
+const supabaseUrl =
+"https://iizarvrqmuqabdlytsjj.supabase.co";
 
-const supabase = window.supabase.createClient(
+const supabaseKey =
+"YOUR_PUBLISHABLE_KEY_HERE";
+
+const supabase =
+window.supabase.createClient(
     supabaseUrl,
     supabaseKey
 );
+
 async function postAnnouncement(){
 
-const title =
-document.getElementById('title').value;
+    const title =
+    document.getElementById("title").value;
 
-const content =
-document.getElementById('content').value;
+    const content =
+    document.getElementById("content").value;
 
-if(!title || !content){
-    alert("Fill out all fields.");
-    return;
+    const status =
+    document.getElementById("status");
+
+    if(!title || !content){
+        status.innerText =
+        "Please fill out all fields.";
+        return;
+    }
+
+    status.innerText =
+    "Publishing...";
+
+    const { error } = await supabase
+      .from("announcements")
+      .insert([
+        {
+          title: title,
+          content: content
+        }
+      ]);
+
+    if(error){
+        status.innerText =
+        "Error: " + error.message;
+        console.log(error);
+        return;
+    }
+
+    status.innerText =
+    "Announcement posted successfully!";
+
+    document.getElementById("title").value = "";
+    document.getElementById("content").value = "";
+
 }
 
-const { error } = await supabase
-.from('announcements')
-.insert([
-{
-title: title,
-content: content
-}
-]);
+</script>
 
-if(error){
-    alert(error.message);
-    console.log(error);
-    return;
-}
-
-alert("Announcement posted!");
-
-document.getElementById('title').value='';
-document.getElementById('content').value='';
-
-}
-</script>    
 </body>
 </html>
