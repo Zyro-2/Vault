@@ -189,6 +189,46 @@ Access Level: Standard
 </div>
 
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<script>
+
+const supabaseUrl = "https://iizarvrqmuqabdlytsjj.supabase.co";
+
+const supabaseKey = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+
+const supabase = window.supabase.createClient(
+  supabaseUrl,
+  supabaseKey
+);
+
+loadAnnouncement();
+
+async function loadAnnouncement() {
+
+  const { data, error } = await supabase
+    .from('announcements')
+    .select('*')
+    .order('created_at', { ascending: false })
+    .limit(1);
+
+  if (error) {
+    document.getElementById('latest-announcement').innerHTML =
+      "Unable to load announcements.";
+    console.log(error);
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    document.getElementById('latest-announcement').innerHTML =
+      "No announcements yet.";
+    return;
+  }
+
+  document.getElementById('latest-announcement').innerHTML =
+    `<strong>${data[0].title}</strong><br><br>${data[0].content}`;
+}
+
+</script>
 </body>
 </html>
