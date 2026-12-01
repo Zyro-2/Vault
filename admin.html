@@ -153,10 +153,20 @@ button:hover{
     <textarea
       id="content"
       placeholder="Write your announcement here..."></textarea>
+  <script>
+   async function postAnnouncement(){
 
-   <button onclick="postAnnouncement()">
-Publish
-</button>
+    alert("Function started");
+
+    const title =
+    document.getElementById("title").value;
+
+    const content =
+    document.getElementById("content").value;
+
+    alert("Title: " + title);
+
+}
 
     <div id="status" class="status"></div>
 
