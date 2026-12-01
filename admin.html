@@ -153,40 +153,41 @@ Publish
 
 <script>
 
-function postAnnouncement(){
+async function postAnnouncement(){
 
-let title =
+const title =
 document.getElementById('title').value;
 
-let content =
+const content =
 document.getElementById('content').value;
 
 if(!title || !content){
-alert("Fill out all fields.");
-return;
+    alert("Fill out all fields.");
+    return;
 }
 
-let box =
-document.createElement('div');
+const { error } = await supabase
+.from('announcements')
+.insert([
+{
+title: title,
+content: content
+}
+]);
 
-box.className = "announcement";
-
-box.innerHTML =
-"<h4>"+title+"</h4><br><p>"+content+"</p>";
-
-document
-.getElementById('announcements')
-.prepend(box);
-
-document.getElementById('title').value="";
-document.getElementById('content').value="";
+if(error){
+    alert(error.message);
+    console.log(error);
+    return;
 }
 
-</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+alert("Announcement posted!");
 
+document.getElementById('title').value='';
+document.getElementById('content').value='';
+
+}
 <script>
-
 const supabaseUrl = "https://iizarvrqmuqabdlytsjj.supabase.co";
 const supabaseKey = "sb_publishable_O57WwJlcJ5c1Ddzr_iMfQg_3aa5V8yu";
 
